@@ -362,6 +362,7 @@ label.isian-lbl{display:block;margin:14px 0 6px;font:600 12px var(--judul);lette
   .d-kanan h2{font-size:28px}
   .d-harga{font-size:40px}
   .d-blok>h3{font-size:21px}
+  .btn-vid .vk{display:none}
   .info{grid-template-columns:1fr}.info dt{border-bottom:0;padding-bottom:0;background:none}
   .ajakan{padding:26px 22px}
   .latar .l3{display:none}
@@ -780,105 +781,10 @@ label.isian-lbl{display:block;margin:14px 0 6px;font:600 12px var(--judul);lette
 <div class="notif" id="notif" role="status" aria-live="polite"></div>
 
 <script>
-// ===================== DAENG PATCH STORE =====================
-const WA = '6287777747477';
-
-// ---------- menu HP ----------
-function toggleMenu(buka) {
-    const m = document.getElementById('menu'), b = document.getElementById('burger');
-    const jadi = typeof buka === 'boolean' ? buka : !m.classList.contains('buka');
-    m.classList.toggle('buka', jadi);
-    b.setAttribute('aria-expanded', jadi ? 'true' : 'false');
-}
-document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
-
-// ---------- navigasi: latar saat digulir + tautan bagian yang sedang dilihat ----------
-const nav = document.getElementById('nav');
-const gulir = () => nav.classList.toggle('gulir', window.scrollY > 10);
-window.addEventListener('scroll', gulir, { passive: true }); gulir();
-const tautan = {};
-document.querySelectorAll('#menu a').forEach(a => { tautan[a.getAttribute('href').slice(1)] = a; });
-if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && tautan[e.target.id]) {
-            Object.values(tautan).forEach(a => a.classList.remove('aktif'));
-            tautan[e.target.id].classList.add('aktif');
-        }
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('section[id]').forEach(s => io.observe(s));
-}
-
-// ---------- muncul saat digulir (bertahap per kelompok) ----------
-document.querySelectorAll('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--u', i % 10)));
-const munculkan = el => el.classList.add('tampil');
-if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { munculkan(e.target); io.unobserve(e.target); } }),
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.muncul').forEach(el => io.observe(el));
-} else document.querySelectorAll('.muncul').forEach(munculkan);
-
-// ---------- angka di hero menghitung naik ----------
-function hitung(el) {
-    const akhir = +el.dataset.hitung, mulai = performance.now(), lama = 1200;
-    const langkah = t => {
-        const p = Math.min(1, (t - mulai) / lama);
-        el.textContent = Math.round(akhir * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(langkah);
-    };
-    requestAnimationFrame(langkah);
-}
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-hitung]').forEach(el => { el.textContent = '0'; setTimeout(() => hitung(el), 500); });
-
-// ---------- gambar gagal dimuat: sampul pakai cadangan (ikon + judul), lainnya pakai gambar pengganti ----------
-const PENGGANTI = 'https://placehold.co/600x338/0d1528/5d6886?text=DAENG+PATCH';
-function gambarGagal(img) {
-    if (img.dataset.gagal) return;
-    if (img.src.startsWith('https://i.ibb.co/')) { img.src = img.src.replace('https://i.ibb.co/', 'https://i.ibb.co.com/'); return; }   // ibb.co diblokir di sebagian jaringan Indonesia
-    img.dataset.gagal = '1';
-    if (img.closest('.sampul')) img.remove(); else img.src = PENGGANTI;
-}
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG') gambarGagal(e.target); }, true);
-document.querySelectorAll('img').forEach(i => { if (i.complete && i.getAttribute('src') && !i.naturalWidth) gambarGagal(i); });
-
-// ---------- galeri: tampil memudar sesudah gambar termuat ----------
-document.querySelectorAll('.galeri img').forEach(img => {
-    const siap = () => img.parentElement.classList.add('siap');
-    if (img.complete) siap();
-    img.addEventListener('load', siap);
-    img.addEventListener('error', siap);
-});
-
-// ---------- FAQ ----------
-function toggleFaq(btn) {
-    const item = btn.parentElement, buka = !item.classList.contains('buka');
-    document.querySelectorAll('.faq-item').forEach(f => { f.classList.remove('buka'); f.querySelector('.faq-tanya').setAttribute('aria-expanded', 'false'); });
-    if (buka) { item.classList.add('buka'); btn.setAttribute('aria-expanded', 'true'); }
-}
-
-// ---------- katalog: cari + filter platform ----------
-const kotakCari = document.getElementById('cari');
-let platform = '';
-function saring() {
-    const kata = kotakCari.value.trim().toLowerCase().split(/\s+/);
-    let n = 0;
-    document.querySelectorAll('.kartu').forEach(k => {
-        const ok = (!platform || k.dataset.plat.split(' ').includes(platform)) && kata.every(w => k.dataset.cari.includes(w));
-        k.hidden = !ok; n += ok;
-    });
-    document.getElementById('kosong').hidden = n > 0;
-}
-function pilihPlatform(p) {
-    platform = p;
-    document.querySelectorAll('.saring button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plat === p)));
-    saring();
-}
-function resetSaring() { kotakCari.value = ''; pilihPlatform(''); }
-kotakCari.addEventListener('input', saring);
-document.querySelectorAll('.saring button').forEach(b => b.addEventListener('click', () => pilihPlatform(b.dataset.plat)));
-
-// ============================================================
 // ============================================================
 // MEDIA PRODUK & VIDEO FITUR  (boleh diedit langsung di index.html)
+// Bagian ini skrip tersendiri: kalau ada salah ketik di sini, situs tetap jalan,
+// hanya gambar & video dari daftar ini yang tidak tampil.
 //
 // MEDIA_PRODUK = galeri di halaman detail tiap produk
 //   gambar   : daftar link gambar, contoh 'https://i.ibb.co.com/xxxx/gambar.jpg'
@@ -889,6 +795,8 @@ document.querySelectorAll('.saring button').forEach(b => b.addEventListener('cli
 //
 // VIDEO_FITUR = link YouTube preview untuk tiap fitur PES 2027 (berlaku untuk PC & PS4 sekaligus).
 //   Tempel link di antara tanda kutip, contoh:  'Fitur Man of the Match': 'https://youtu.be/abc123XYZ_0',
+//   Lebih dari 1 video: pakai kurung siku [ ] dan pisahkan link dengan koma -> tombol VIDEO 1, VIDEO 2, ...
+//     contoh:  'Fitur Fantasy': ['https://youtu.be/aaaaaaaaaaa', 'https://youtu.be/bbbbbbbbbbb'],
 //   Fitur yang link-nya kosong tidak menampilkan tombol VIDEO.
 // ============================================================
 const MEDIA_PRODUK = {
@@ -986,8 +894,7 @@ const VIDEO_FITUR = {
     /* 14 */ 'Komentator Indonesia (versi demo)': '',
     /* 15 */ 'Entrance di seluruh kompetisi & liga': '',
     /* 16 */ 'Kompetisi Baru': '',
-    /* 17 */ 'Fitur Fantasy': 'https://youtu.be/yWOJrEtIUIU',
-            'https://youtu.be/paoebUwhMqE',
+    /* 17 */ 'Fitur Fantasy': ['https://youtu.be/yWOJrEtIUIU', 'https://youtu.be/paoebUwhMqE'],
     /* 18 */ 'Mode online bisa mabar (demo)': 'https://youtu.be/qBP0xa0ZtEk',
     /* 19 */ 'Format Kompetisi Baru': '',
     /* 20 */ 'Real Scoreboard di semua kompetisi & liga': '',
@@ -1011,19 +918,126 @@ const VIDEO_FITUR = {
     /* 38 */ 'Entrance di liga & kompetisi masing-masing': '',
     /* 39 */ 'Tools untuk memasang lagu sendiri': 'https://youtu.be/XiWFZvq9D5w',
 };
+</script>
+<script>
+// ===================== DAENG PATCH STORE =====================
+const WA = '6287777747477';
+
+// ---------- menu HP ----------
+function toggleMenu(buka) {
+    const m = document.getElementById('menu'), b = document.getElementById('burger');
+    const jadi = typeof buka === 'boolean' ? buka : !m.classList.contains('buka');
+    m.classList.toggle('buka', jadi);
+    b.setAttribute('aria-expanded', jadi ? 'true' : 'false');
+}
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+// ---------- navigasi: latar saat digulir + tautan bagian yang sedang dilihat ----------
+const nav = document.getElementById('nav');
+const gulir = () => nav.classList.toggle('gulir', window.scrollY > 10);
+window.addEventListener('scroll', gulir, { passive: true }); gulir();
+const tautan = {};
+document.querySelectorAll('#menu a').forEach(a => { tautan[a.getAttribute('href').slice(1)] = a; });
+if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && tautan[e.target.id]) {
+            Object.values(tautan).forEach(a => a.classList.remove('aktif'));
+            tautan[e.target.id].classList.add('aktif');
+        }
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+}
+
+// ---------- muncul saat digulir (bertahap per kelompok) ----------
+document.querySelectorAll('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--u', i % 10)));
+const munculkan = el => el.classList.add('tampil');
+if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { munculkan(e.target); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.muncul').forEach(el => io.observe(el));
+} else document.querySelectorAll('.muncul').forEach(munculkan);
+
+// ---------- angka di hero menghitung naik ----------
+function hitung(el) {
+    const akhir = +el.dataset.hitung, mulai = performance.now(), lama = 1200;
+    const langkah = t => {
+        const p = Math.min(1, (t - mulai) / lama);
+        el.textContent = Math.round(akhir * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-hitung]').forEach(el => { el.textContent = '0'; setTimeout(() => hitung(el), 500); });
+
+// ---------- gambar gagal dimuat: sampul pakai cadangan (ikon + judul), lainnya pakai gambar pengganti ----------
+const PENGGANTI = 'https://placehold.co/600x338/0d1528/5d6886?text=DAENG+PATCH';
+function gambarGagal(img) {
+    if (img.dataset.gagal) return;
+    if (img.src.startsWith('https://i.ibb.co/')) { img.src = img.src.replace('https://i.ibb.co/', 'https://i.ibb.co.com/'); return; }   // ibb.co diblokir di sebagian jaringan Indonesia
+    img.dataset.gagal = '1';
+    if (img.closest('.sampul')) img.remove(); else img.src = PENGGANTI;
+}
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') gambarGagal(e.target); }, true);
+document.querySelectorAll('img').forEach(i => { if (i.complete && i.getAttribute('src') && !i.naturalWidth) gambarGagal(i); });
+
+// ---------- galeri: tampil memudar sesudah gambar termuat ----------
+document.querySelectorAll('.galeri img').forEach(img => {
+    const siap = () => img.parentElement.classList.add('siap');
+    if (img.complete) siap();
+    img.addEventListener('load', siap);
+    img.addEventListener('error', siap);
+});
+
+// ---------- FAQ ----------
+function toggleFaq(btn) {
+    const item = btn.parentElement, buka = !item.classList.contains('buka');
+    document.querySelectorAll('.faq-item').forEach(f => { f.classList.remove('buka'); f.querySelector('.faq-tanya').setAttribute('aria-expanded', 'false'); });
+    if (buka) { item.classList.add('buka'); btn.setAttribute('aria-expanded', 'true'); }
+}
+
+// ---------- katalog: cari + filter platform ----------
+const kotakCari = document.getElementById('cari');
+let platform = '';
+function saring() {
+    const kata = kotakCari.value.trim().toLowerCase().split(/\s+/);
+    let n = 0;
+    document.querySelectorAll('.kartu').forEach(k => {
+        const ok = (!platform || k.dataset.plat.split(' ').includes(platform)) && kata.every(w => k.dataset.cari.includes(w));
+        k.hidden = !ok; n += ok;
+    });
+    document.getElementById('kosong').hidden = n > 0;
+}
+function pilihPlatform(p) {
+    platform = p;
+    document.querySelectorAll('.saring button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plat === p)));
+    saring();
+}
+function resetSaring() { kotakCari.value = ''; pilihPlatform(''); }
+kotakCari.addEventListener('input', saring);
+document.querySelectorAll('.saring button').forEach(b => b.addEventListener('click', () => pilihPlatform(b.dataset.plat)));
+
+// ---------- daftar MEDIA_PRODUK & VIDEO_FITUR (skrip di atas); salah ketik di sana tidak mematikan situs ----------
+const ambil = f => { try { return f() || {}; } catch (e) { console.error('Periksa MEDIA_PRODUK / VIDEO_FITUR:', e); return {}; } };
+const MEDIA = ambil(() => MEDIA_PRODUK), VIDEO = ambil(() => VIDEO_FITUR);
 
 // ---------- link YouTube -> ID video ----------
-const idYouTube = u => { u = (u || '').trim(); return (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : ''); };
+const idYouTube = u => { u = String(u || '').trim(); return (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : ''); };
 
 // sampul kartu yang belum punya gambar memakai gambar pertama dari MEDIA_PRODUK
 document.querySelectorAll('.kartu').forEach(k => {
-    const g = (MEDIA_PRODUK[k.dataset.k] || {}).gambar || [], s = k.querySelector('.sampul');
+    const g = (MEDIA[k.dataset.k] || {}).gambar || [], s = k.querySelector('.sampul');
     if (g[0] && !s.querySelector('img')) s.querySelector('.sampul-cadangan').insertAdjacentHTML('afterend', '<img alt="" loading="lazy" decoding="async">'), s.querySelector('img').src = g[0];
 });
-// tombol VIDEO di fitur yang punya link YouTube
+// tombol VIDEO di fitur yang punya link YouTube (beberapa link -> tombol VIDEO 1, VIDEO 2, ...)
 document.querySelectorAll('[data-fitur]').forEach(el => {
-    const id = idYouTube(VIDEO_FITUR[el.dataset.fitur]), b = el.querySelector('.btn-vid');
-    if (id) { b.hidden = false; b.onclick = () => bukaVideo(id, el.dataset.fitur); }
+    const b = el.querySelector('.btn-vid'), asli = b.cloneNode(true), ids = [].concat(VIDEO[el.dataset.fitur] || []).map(idYouTube).filter(Boolean);
+    ids.forEach((id, i) => {
+        const t = i ? b.parentNode.appendChild(asli.cloneNode(true)) : b, no = ids.length > 1 ? ' ' + (i + 1) : '';
+        t.hidden = false;   // di HP kata "Video" disembunyikan (.vk) supaya tombol 1, 2, ... muat
+        if (no) t.lastChild.replaceWith(Object.assign(document.createElement('span'), { className: 'vk', textContent: ' Video' }), no);
+        t.setAttribute('aria-label', 'Video preview ' + el.dataset.fitur + no);
+        t.onclick = () => bukaVideo(id, el.dataset.fitur + (no && ' (video' + no + ')'));
+    });
 });
 
 // ---------- galeri di halaman detail (dari MEDIA_PRODUK) ----------
@@ -1031,7 +1045,7 @@ function siapkanMedia(art) {
     const box = art.querySelector('.d-media');
     if (box.dataset.siap) return;
     box.dataset.siap = '1';
-    const d = MEDIA_PRODUK[art.dataset.k] || {}, media = [];
+    const d = MEDIA[art.dataset.k] || {}, media = [];
     if (d.facebook) media.push({ jenis: 'facebook', src: d.facebook });
     const yt = idYouTube(d.youtube); if (yt) media.push({ jenis: 'youtube', src: yt });
     (d.gambar || []).forEach(src => media.push({ jenis: 'gambar', src }));
