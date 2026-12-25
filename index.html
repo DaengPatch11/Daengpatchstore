@@ -205,6 +205,8 @@ footer .brand{justify-content:center;margin:0}
 .sampul.jingga{background:radial-gradient(120% 90% at 15% 0%,rgba(255,154,61,.45),transparent 60%),linear-gradient(135deg,#2e1a0a,#060b18)}
 .sampul img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .kartu:hover .sampul img{transform:scale(1.06)}
+.kartu[data-k="bolasore"] .sampul img{object-position:left center}
+.kartu[data-k="bolasore"] .sampul .lencana-plat{top:auto;bottom:12px}
 .kartu .sampul::after{content:'';position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(5,7,15,.65));pointer-events:none}
 .sampul-cadangan{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center}
 .sampul-cadangan .ik{width:56px;height:56px;stroke-width:1.6;color:var(--aksen2);filter:drop-shadow(0 0 16px currentColor)}
@@ -380,7 +382,7 @@ legend.isian-lbl{padding:0}
   .galeri figcaption{transform:none;font-size:11px;padding:18px 10px 8px}
   .katalog-kepala{display:block}.katalog-kepala p{text-align:left;margin-top:8px}
   .katalog-alat{flex-direction:column}
-  .saring button{flex:1;height:46px;min-width:0;padding:0 8px;font-size:16px}
+  .saring button{flex:1 1 auto;height:46px;min-width:0;padding:0 8px;font-size:16px}
   .katalog{gap:12px}
   .kartu{border-radius:18px}
   .kartu-badan{padding:12px 12px 14px}
@@ -393,6 +395,7 @@ legend.isian-lbl{padding:0}
   .lencana-plat span{font-size:10.5px;padding:3px 7px}
   .pita-k{font-size:10px;padding:3px 8px;letter-spacing:.1em}
   .sampul .lencana-plat{top:8px;left:8px}.pita-k{top:auto;bottom:8px;right:8px}
+  .kartu[data-k="bolasore"] .sampul .lencana-plat{top:auto;bottom:8px}.kartu[data-k="bolasore"] .pita-k{top:8px;bottom:auto}
   .langkah-grid,.d-isi .langkah,.fitur-daftar{grid-template-columns:1fr}
   .detail-bar .brand span{display:none}
   .d-kanan,.d-blok{padding:18px}
@@ -443,7 +446,7 @@ legend.isian-lbl{padding:0}
                 <div><b data-hitung="39">39</b><span>Fitur PES 2027</span></div>
                 <div><b data-hitung="23">23</b><span>Fantasy Team</span></div>
                 <div><b data-hitung="19">19</b><span>Classic Team</span></div>
-                <div><b data-hitung="6">6</b><span>Produk</span></div>
+                <div><b data-hitung="7">7</b><span>Produk</span></div>
             </div>
         </div>
     </section>
@@ -459,6 +462,7 @@ legend.isian-lbl{padding:0}
                     <button type="button" data-plat="pc" aria-pressed="false">PC</button>
                     <button type="button" data-plat="ps4" aria-pressed="false">PS4</button>
                     <button type="button" data-plat="ps5" aria-pressed="false">PS5</button>
+                    <button type="button" data-plat="android" aria-pressed="false">Android</button>
                 </div>
             </div>
             <div class="katalog" data-stagger>
@@ -476,6 +480,14 @@ legend.isian-lbl{padding:0}
                         <h3><a class="kartu-link" href="#produk/pes2027-ps4">PES 2027 PS4 HEN</a></h3>
                         <p class="genre">Sports • Link Download / HDD 160 GB</p>
                         <div class="kartu-kaki"><b><small>Mulai</small> Rp 250.000</b><a class="btn-pesan" href="#produk/pes2027-ps4/pesan" aria-label="Pesan PES 2027 PS4 HEN">Pesan <svg class="ik" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
+                </article>
+                <article class="kartu muncul" data-k="bolasore" data-plat="ps4 android pc" data-cari="bola sore daeng patch tarkam sports • sepak bola kampung online gratis ps4 hen android hp pc mabar">
+                    <div class="sampul hijau"><span class="sampul-cadangan"><svg class="ik" aria-hidden="true"><use href="#i-gamepad-2"/></svg><b>Bola Sore Daeng Patch</b></span><div class="lencana-plat"><span>PS4 HEN</span><span>Android</span><span>PC</span></div><span class="pita-k">New</span></div>
+                    <div class="kartu-badan">
+                        <h3><a class="kartu-link" href="#produk/bolasore">Bola Sore Daeng Patch</a></h3>
+                        <p class="genre">Sports • Tarkam Online</p>
+                        <div class="kartu-kaki"><b>Gratis</b><a class="btn-pesan" href="#produk/bolasore/pesan" aria-label="Download gratis Bola Sore Daeng Patch">Download <svg class="ik" aria-hidden="true"><use href="#i-download"/></svg></a></div>
                     </div>
                 </article>
                 <article class="kartu muncul" data-k="efootball2027" data-plat="ps4 ps5" data-cari="efootball 2027 sports • football ps4 hen ps5 hen">
@@ -877,6 +889,46 @@ legend.isian-lbl{padding:0}
         </div>
     </div>
 </article>
+<article class="d-produk" id="produk-bolasore" data-k="bolasore" data-judul="Bola Sore Daeng Patch" hidden>
+    <nav class="remah" aria-label="Lokasi"><a href="#katalog" onclick="tutupDetail();return false">Katalog</a> <span>/</span> Bola Sore Daeng Patch</nav>
+    <div class="d-grid">
+        <div class="d-media"><div class="layar"><div class="sampul hijau"><span class="sampul-cadangan"><svg class="ik" aria-hidden="true"><use href="#i-gamepad-2"/></svg><b>Bola Sore Daeng Patch</b></span></div></div></div>
+        <aside class="d-kanan kaca" id="pesan-bolasore">
+            <div class="lencana-plat"><span>PS4 HEN</span><span>Android</span><span>PC</span></div>
+            <h2 id="dj-bolasore" tabindex="-1">Bola Sore Daeng Patch</h2>
+            <p class="genre">Sports • TARKAM versi 1.30</p>
+            <b class="d-harga">Gratis</b><small class="d-ket">Free download lewat MediaFire</small>
+            <fieldset class="metode" style="grid-template-columns:repeat(2,minmax(0,1fr))"><legend class="isian-lbl">Pilih</legend><label><input type="radio" name="metode" value="gratis" data-harga="Gratis" data-ket="Free download lewat MediaFire" checked><svg class="ik" aria-hidden="true"><use href="#i-download"/></svg><b>Free Download</b><small>Gratis</small></label><label><input type="radio" name="metode" value="akun" data-harga="Rp 30.000" data-ket="Beli akun · Rp 30.000 per akun"><svg class="ik" aria-hidden="true"><use href="#i-shopping-bag"/></svg><b>Beli Akun</b><small>Rp 30rb per akun</small></label></fieldset>
+            <div data-panel="gratis">
+                <a class="btn penuh" href="https://www.mediafire.com/file/noerefs0w3r41ab/TARKAM__BOLA_SORE_DAENG_PATCH.rar/file" target="_blank" rel="noopener">Free Download (MediaFire) <svg class="ik" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+                <p class="kecil">Link MediaFire terbuka di tab baru. File berbentuk .rar: ekstrak dulu sesudah diunduh.</p>
+            </div>
+            <div data-panel="akun" hidden>
+            <form class="form-pesan" data-harga="Rp 30.000" data-paket="Beli akun (1 akun)" onsubmit="kirimPesanan(event)">
+                <p class="kecil" style="margin-top:0">Beli akun: transfer <b>Rp 30.000</b> per akun, lalu konfirmasi lewat WhatsApp.</p>
+                <div class="rekening"><div><small>Transfer ke SeaBank</small><b>901397995339</b><small>A/N DEDI WAHYUDI</small></div><button class="salin-btn" type="button" aria-label="Salin nomor rekening SeaBank" onclick="copyAcc()"><svg class="ik" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+                <label class="isian-lbl" for="akun-bolasore">Nama akun</label>
+                <input class="isian" id="akun-bolasore" name="akun" type="text" required autocomplete="off" maxlength="40" placeholder="Nama akun yang sudah kamu daftarkan">
+                <p class="kecil">Tulis nama akun yang sudah kamu daftarkan. Tidak perlu Gmail.</p>
+                <button class="btn-wa penuh" type="submit">Konfirmasi via WhatsApp <svg class="ik" aria-hidden="true"><use href="#i-message-circle"/></svg></button>
+                <p class="kecil">Wajib kirim bukti transfer (foto/screenshot) di chat WhatsApp yang terbuka.</p>
+            </form>
+            </div>
+        </aside>
+        <div class="d-isi">
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-info"/></svg> Deskripsi</h3><p>TARKAM – Bola Sore versi 1.30. Bisa dimainkan di PS4 (HEN), HP Android 5 ke atas, dan PC Windows 10/11. Ketiganya bisa bertemu di satu room. Game-nya gratis (Free Download); akun dijual Rp 30.000 per akun.</p></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-gamepad-2"/></svg> Mode Main</h3><ul class="fitur-daftar"><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>TANDING: lawan komputer, 3 tingkat (Santai, Normal, Jagoan).</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>DUEL dan SETIM: berdua di satu perangkat, saling lawan atau satu tim.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>LATIHAN: tanpa jam dan tanpa lawan, hanya ada kiper.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>MAIN ONLINE: 1 lawan 1, atau 6 lawan 6 dengan kursi kosong diisi komputer.</span></li></ul></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-trophy"/></svg> Pertandingan</h3><ul class="fitur-daftar"><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>10 tim kampung dengan logo dan 10 pemain per tim, 5 formasi, ganti pemain, dan tenaga yang bisa habis.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>3 lapangan: Kampung, Jalanan, Pantai.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>11 tendangan spesial, misalnya Macan, Gledek, Naga, dan Garuda.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Tombol mirip PES 2021, dan kiper bisa digerakkan sendiri.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Lama main 3, 5, atau 8 menit, kecepatan -2 sampai +2, dan 3 jarak kamera.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Perkenalan tim, selebrasi acak, tayangan ulang, komentator dari suaramu (289 kalimat), adzan maghrib, dan gol emas kalau seri.</span></li></ul></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-globe"/></svg> Online</h3><ul class="fitur-daftar"><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Main cepat, buat room umum atau privat, masuk pakai kode, dan daftar room.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Jeda berhenti untuk semua, dan lawan yang keluar berarti kamu menang WO.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Mic untuk ngobrol, dan tiap pemain bisa dibisukan. Di PS4 perlu headset di stik.</span></li></ul></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-layout-dashboard"/></svg> Kontrol &amp; Pengaturan</h3><ul class="fitur-daftar"><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>HP: tombol layar bisa digeser, diubah ukurannya, atau disembunyikan, dan bisa pakai gamepad.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>PC: keyboard, gamepad Xbox/PS4/PS5, mouse di menu, dan layar penuh.</span></li><li><svg class="ik" aria-hidden="true"><use href="#i-circle-check"/></svg><span>HP dan PC: pengaturan suara, getar, dan grafik.</span></li></ul></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-package"/></svg> Info Produk</h3><dl class="info"><dt>Versi</dt><dd>1.30</dd><dt>Platform</dt><dd>PS4 (HEN), HP Android 5 ke atas, PC Windows 10/11</dd><dt>Main bareng</dt><dd>Ketiganya bisa bertemu di satu room</dd><dt>Harga</dt><dd>Gratis (Free Download lewat MediaFire)</dd><dt>Akun</dt><dd>Rp 30.000 per akun</dd></dl></section>
+            <section class="d-blok kaca"><h3><svg class="ik" aria-hidden="true"><use href="#i-shopping-bag"/></svg> Cara Beli Akun</h3><ol class="langkah"><li><span class="langkah-no">1</span><span class="langkah-ik"><svg class="ik" aria-hidden="true"><use href="#i-download"/></svg></span><b>Free Download</b><p>Unduh game-nya gratis (pilih Free Download), lalu daftarkan akunmu.</p></li>
+<li><span class="langkah-no">2</span><span class="langkah-ik"><svg class="ik" aria-hidden="true"><use href="#i-landmark"/></svg></span><b>Transfer SeaBank</b><p>Transfer Rp 30.000 per akun ke SeaBank 901397995339 a.n. DEDI WAHYUDI.</p></li>
+<li><span class="langkah-no">3</span><span class="langkah-ik"><svg class="ik" aria-hidden="true"><use href="#i-message-circle"/></svg></span><b>Konfirmasi WhatsApp</b><p>Isi nama akun, tekan Konfirmasi via WhatsApp, lalu kirim bukti transfer di chat.</p></li>
+<li><span class="langkah-no">4</span><span class="langkah-ik"><svg class="ik" aria-hidden="true"><use href="#i-badge-check"/></svg></span><b>Akun diproses</b><p>Admin memproses akunmu setelah bukti transfer diterima.</p></li></ol></section>
+        </div>
+    </div>
+</article>
     </div>
 </div>
 
@@ -904,6 +956,8 @@ legend.isian-lbl{padding:0}
 //   facebook : link video / reel Facebook (postingannya harus Publik). Bila tidak tampil, buka link-nya di
 //              browser lalu salin alamat lengkap yang muncul (facebook.com/.../videos/... atau /reel/...).
 //   Gambar pertama juga dipakai sebagai sampul kartu bila kartunya belum punya gambar.
+//   utama    : 'gambar' = halaman produk dibuka dengan gambar pertama (video di urutan berikutnya).
+//              Tanpa baris ini video tampil duluan. Gambar boleh nama file di folder yang sama dengan index.html.
 //
 // VIDEO_FITUR = link YouTube preview untuk tiap fitur PES 2027 (berlaku untuk PC & PS4 sekaligus).
 //   Tempel link di antara tanda kutip, contoh:  'Fitur Man of the Match': 'https://youtu.be/abc123XYZ_0',
@@ -986,6 +1040,16 @@ const MEDIA_PRODUK = {
         ],
         youtube: 'https://youtu.be/t4rA8BTay3E',
         facebook: '',
+    },
+    'bolasore': {
+        gambar: [
+            'bolasore-1.jpg',
+            'bolasore-2.jpg',
+            'bolasore-3.jpg',
+        ],
+        youtube: 'https://youtu.be/LWH1NeL-UjY',
+        facebook: '',
+        utama: 'gambar',
     },
 };
 
@@ -1157,10 +1221,11 @@ function siapkanMedia(art) {
     const box = art.querySelector('.d-media');
     if (box.dataset.siap) return;
     box.dataset.siap = '1';
-    const d = MEDIA[art.dataset.k] || {}, media = [];
+    const d = MEDIA[art.dataset.k] || {}, media = [], gb = [].concat(d.gambar || []).map(src => ({ jenis: 'gambar', src }));
+    if (d.utama === 'gambar' && gb.length) media.push(gb.shift());   // gambar utama tampil duluan, lalu video
     if (d.facebook) media.push({ jenis: 'facebook', src: d.facebook });
     const yt = idYouTube(d.youtube); if (yt) media.push({ jenis: 'youtube', src: yt });
-    (d.gambar || []).forEach(src => media.push({ jenis: 'gambar', src }));
+    gb.forEach(m => media.push(m));
     if (!media.length) return;
     box._media = media;
     if (media.length > 1) {
@@ -1225,7 +1290,7 @@ let pindahDiHalaman = false, asalFokus = null;
 function rute() {
     let h = decodeURIComponent(location.hash.slice(1));
     if (LAMA[h]) { h = LAMA[h]; history.replaceState(null, '', '#' + h); if (h === 'katalog') document.getElementById('katalog').scrollIntoView(); }
-    const m = h.match(/^produk\/([\w-]+?)(\/pesan|\/paypal)?$/), art = m && document.getElementById('produk-' + m[1]);
+    const m = h.match(/^produk\/([\w-]+?)(\/pesan|\/paypal|\/akun)?$/), art = m && document.getElementById('produk-' + m[1]);
     if (!art) {
         if (!detail.classList.contains('buka')) return;
         detail.classList.remove('buka'); document.body.style.overflow = ''; document.title = judulAsli;
@@ -1239,8 +1304,8 @@ function rute() {
     siapkanMedia(art);
     detail.setAttribute('aria-labelledby', 'dj-' + m[1]);
     document.title = art.dataset.judul + ' - DAENG PATCH STORE';
-    const pp = m[2] === '/paypal' && art.querySelector('input[name=metode][value=paypal]');   // #produk/<kode>/paypal: langsung pilih PayPal
-    if (pp && !pp.checked) { pp.checked = true; pp.dispatchEvent(new Event('change', { bubbles: true })); }
+    const pp = (m[2] === '/paypal' || m[2] === '/akun') && art.querySelector('input[name=metode][value=' + m[2].slice(1) + ']');   // #produk/<kode>/paypal | /akun: langsung pilih
+    if (pp && !pp.checked) { pp.checked = true; terapkanPilihan(pp); }   // langsung (bukan lewat event): saat halaman baru dibuka, pendengar change belum terpasang
     if (m[2]) keFormPesan(); else { detail.scrollTop = 0; detail.querySelector('.kembali').focus({ preventScroll: true }); }
 }
 window.addEventListener('hashchange', () => { pindahDiHalaman = true; rute(); });
@@ -1263,8 +1328,8 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- pesan: pilihan paket / cara beli mengubah harga ----------
-document.addEventListener('change', e => {
-    const t = e.target;
+document.addEventListener('change', e => terapkanPilihan(e.target));
+function terapkanPilihan(t) {
     if (t.name !== 'paket' && t.name !== 'metode') return;
     const k = t.closest('.d-kanan');
     let p = t;
@@ -1274,7 +1339,7 @@ document.addEventListener('change', e => {
     }
     k.querySelector('.d-harga').textContent = p.dataset.harga;
     k.querySelector('.d-ket').textContent = p.dataset.ket;
-});
+}
 
 // ---------- pesan 2 langkah (PES 2027 PS4 HEN: link download & PayPal): data pembeli -> pembayaran ----------
 function keTahap(f, n) {
@@ -1315,20 +1380,24 @@ function bukaWA(teks) { window.open('https://wa.me/' + WA + '?text=' + encodeURI
 const TEKS_WA = {   // form dengan data-bahasa="en" (PayPal, luar Indonesia) memakai teks Inggris
     id: { halo: 'Halo Admin DAENG PATCH,\n\nSaya ingin memesan', cara: 'Cara beli', paket: 'Paket', harga: 'Harga', nama: 'Nama', nyata: 'Pernyataan',
           setuju: 'membeli untuk dipakai sendiri / rental, bukan untuk jasa isi game', kosong: 'Harap isi Nama dan Gmail Anda!',
+          akun: 'Nama akun', kosongAkun: 'Harap isi nama akun yang sudah kamu daftarkan!',
           bayar: `Saya sudah transfer ke SeaBank ${REK} a.n. DEDI WAHYUDI. Bukti transfer saya kirim di chat ini. Mohon diproses!` },
     en: { halo: 'Hello Admin DAENG PATCH,\n\nI would like to order', cara: 'Payment', paket: 'Package', harga: 'Price', nama: 'Name', nyata: 'Statement',
           setuju: 'for personal use, not for a game installation service', kosong: 'Please fill in your name and Gmail!',
+          akun: 'Account name', kosongAkun: 'Please fill in your account name!',
           bayar: 'I have paid via PayPal (paypal.me/Wahyudi840). I will send the payment proof in this chat. Thank you!' }
 };
 function kirimPesanan(e) {
     e.preventDefault();
-    const f = e.target, T = TEKS_WA[f.dataset.bahasa || 'id'], nama = f.nama.value.trim(), gmail = f.gmail.value.trim(), paket = f.querySelector('input[name=paket]:checked');
-    if (!nama) { notif(T.kosong); f.nama.focus(); return; }
+    const f = e.target, T = TEKS_WA[f.dataset.bahasa || 'id'], paket = f.querySelector('input[name=paket]:checked');
+    const akun = f.akun ? f.akun.value.trim() : '', nama = f.nama ? f.nama.value.trim() : '';   // produk akun (Bola Sore): nama akun, tanpa Gmail
+    if (f.akun ? !akun : !nama) { notif(f.akun ? T.kosongAkun : T.kosong); (f.akun || f.nama).focus(); return; }
     const nmPaket = paket ? paket.value : f.dataset.paket;
     bukaWA(`${T.halo} *${f.closest('.d-produk').dataset.judul}*\n` +
         (f.dataset.metode ? `*${T.cara}:* ${f.dataset.metode}\n` : '') +
         (nmPaket ? `*${T.paket}:* ${nmPaket}\n` : '') +
-        `*${T.harga}:* ${paket ? paket.dataset.harga : f.dataset.harga}\n*${T.nama}:* ${nama}\n*Gmail:* ${gmail}\n` +
+        `*${T.harga}:* ${paket ? paket.dataset.harga : f.dataset.harga}\n` +
+        (f.akun ? `*${T.akun}:* ${akun}\n` : `*${T.nama}:* ${nama}\n*Gmail:* ${f.gmail.value.trim()}\n`) +
         (f.setuju ? `*${T.nyata}:* ${T.setuju}\n` : '') +
         `\n${T.bayar}`);
 }
